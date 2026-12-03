@@ -1,0 +1,28 @@
+set.seed(1234)
+
+activo_cc <- 1 # esto activa y desactiva el control de capacidad de carga en la reproduccion de presas 1=activa
+
+# definimos parametros
+
+
+ancho <- 100
+alto  <- 100
+pasos <- 1000
+n_presas_inicial <- 100
+n_predadores_inicial <- 15
+capacidad_carga <- 500
+
+# Presas
+velocidad_presa <- 2.2
+prob_reproduccion_presa <- 0.25
+radio_huida <- 14
+mortalidad_presa <- 0.001
+
+# Predadores
+velocidad_predador <- 1.6
+radio_ataque <- 1.2
+energia_inicial <- 30
+perdida_energia <- 0.65
+energia_por_captura <- 10
+energia_reproduccion <- 45
+prob_reproduccion_predador <- 0.10
