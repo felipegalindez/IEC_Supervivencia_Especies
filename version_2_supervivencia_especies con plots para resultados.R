@@ -9,27 +9,25 @@ activo_cc <- 1 # esto activa y desactiva el control de capacidad de carga en la 
 
 ancho <- 100
 alto  <- 100
-pasos <- 200
-#pausa <- 0.1
-
+pasos <- 1000
 n_presas_inicial <- 100
-n_predadores_inicial <- 25
-capacidad_carga <- 900 #1000
+n_predadores_inicial <- 15
+capacidad_carga <- 600
 
 # Presas
-velocidad_presa <- 1.7
-prob_reproduccion_presa <- 0.24
-radio_huida <- 9
+velocidad_presa <- 1.8
+prob_reproduccion_presa <- 0.28
+radio_huida <- 11
 mortalidad_presa <- 0.001
 
 # Predadores
-velocidad_predador <- 2.1
-radio_ataque <- 1.9
-energia_inicial <- 45
-perdida_energia <- 0.35
-energia_por_captura <- 16
-energia_reproduccion <- 35
-prob_reproduccion_predador <- 0.15
+velocidad_predador <- 2.0
+radio_ataque <- 1.6
+energia_inicial <- 40
+perdida_energia <- 0.55
+energia_por_captura <- 14
+energia_reproduccion <- 40
+prob_reproduccion_predador <- 0.12
 
 #inicializacion de agentes, posicion, energia (predadores)
 
@@ -552,16 +550,21 @@ reproducir_animacion <- function(archivo, pausa) {
   cat("¡Animación terminada! Se guardó como", nombre_archivo, "\n")
 }
 
-# ejecutar animacion pre guardada
-ultimo <- Position(Negate(is.null), estados, right = TRUE)
+
 
 reproducir_animacion("simulacion.rds", pausa = 0.01)
 
+
+# ejecutar animacion pre guardada
+ultimo_idx <- Position(function(x) !is.null(x), estados, right = TRUE)
+ultimo_paso <- ultimo_idx - 1
+
+# Graficar el último frame en el visor de R
 dibujar(
-  max(match(0, historial_predadores),match(0, historial_presas)), # Esto plotea hasta el ultimo paso con animales 
-  estados[[ultimo]]$presas,
-  estados[[ultimo]]$predadores,
-  historial_presas,
-  historial_predadores
+  t = ultimo_paso,
+  presas = estados[[ultimo_idx]]$presas,
+  predadores = estados[[ultimo_idx]]$predadores,
+  historial_presas = historial_presas,
+  historial_predadores = historial_predadores
 )
 
